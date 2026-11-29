@@ -1,5 +1,18 @@
 # GasWatch
 
+[View project on my website →](https://jacoballen.ca/en/projects/gaswatch/)
+
+<a href="https://jacoballen.ca/en/projects/gaswatch/"><img src="https://jacoballen.ca/assets/projects/gaswatch/overview-demo.jpg" alt="GasWatch dashboard" width="900"></a>
+
+*Screenshots use sample data.*
+
+<details>
+<summary>More screenshots</summary>
+
+<a href="https://jacoballen.ca/en/projects/gaswatch/"><img src="https://jacoballen.ca/assets/projects/gaswatch/analytics-demo.jpg" alt="GasWatch price statistics" width="900"></a>
+
+</details>
+
 GasWatch est un service Python autogeberge qui collecte les prix recents de carburant autour
 d'un ou plusieurs points au Quebec, conserve un historique SQLite, affiche un tableau de bord
 Web et envoie des rapports et alertes sur ntfy.
