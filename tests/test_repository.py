@@ -1,8 +1,19 @@
 import sqlite3
 from datetime import UTC, date, datetime
+from unittest.mock import patch
+
+import pytest
 
 from app.database import Repository
 from app.domain import FuelType, StationPrice
+
+
+@pytest.fixture
+def repository_clock():
+    # Keep fixed historical observations inside the 30-day query window.
+    with patch("app.database.repository.datetime", wraps=datetime) as clock:
+        clock.now.return_value = datetime(2026, 9, 24, 23, tzinfo=UTC)
+        yield clock
 
 
 def test_repository_persists_observation_and_backup(tmp_path) -> None:
@@ -33,7 +44,9 @@ def test_repository_persists_observation_and_backup(tmp_path) -> None:
     assert Repository(backup).healthy()
 
 
-def test_unchanged_price_is_retained_once_per_successful_collection(tmp_path) -> None:
+def test_unchanged_price_is_retained_once_per_successful_collection(
+    tmp_path, repository_clock
+) -> None:
     repository = Repository(tmp_path / "gaswatch.db")
     repository.initialize()
     morning = datetime(2026, 9, 24, 12, tzinfo=UTC)
@@ -125,7 +138,7 @@ def test_daily_statistics_weight_each_station_equally(tmp_path) -> None:
     assert stats["average"] == 225
 
 
-def test_v2_migration_preserves_observations_and_builds_rollups(tmp_path) -> None:
+def test_v2_migration_preserves_observations_and_builds_rollups(tmp_path, repository_clock) -> None:
     path = tmp_path / "gaswatch.db"
     with sqlite3.connect(path) as db:
         db.executescript(
