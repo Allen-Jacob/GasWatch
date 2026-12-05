@@ -1,5 +1,13 @@
 # GasWatch
 
+## Télécharger la version prête à utiliser
+
+**[Télécharger GasWatch (.zip)](https://github.com/Allen-Jacob/GasWatch/releases/latest/download/GasWatch-Docker.zip)** · [Notes de version](https://github.com/Allen-Jacob/GasWatch/releases/tag/v0.1.0)
+
+Décompresse le ZIP et ouvre Terminal dans le dossier. Copie `.env.example` vers `.env` puis configure tes coordonnées et préférences. Avec Docker Compose v2 installé, lance `docker compose pull` puis `docker compose up -d`. Si l’image GHCR est inaccessible, construis-la avec `docker build -t gaswatch:local .` et remplace l’image du fichier `compose.yaml` par `gaswatch:local`. L’archive contient les sources et la configuration, sans historique de prix ni secrets.
+
+Le fichier `SHA256SUMS.txt` de la release permet de vérifier le téléchargement avec `shasum -a 256 -c SHA256SUMS.txt`. Les archives « Source code » de GitHub restent disponibles pour le développement.
+
 [View project on my website →](https://jacoballen.ca/en/projects/gaswatch/)
 
 <a href="https://jacoballen.ca/en/projects/gaswatch/"><img src="https://jacoballen.ca/assets/projects/gaswatch/overview-demo.jpg" alt="GasWatch dashboard" width="900"></a>
